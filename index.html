@@ -126,8 +126,8 @@ document.querySelector('.join-btn').addEventListener('click', function (e) {
     } catch (err) { /* very old browser: the time limit below opens Telegram */ }
     setTimeout(go, window.fbq && !window.pixelBlocked ? 4000 : 100);
   }
-  /* Sent from here, so do not also add a Subscribe rule in Meta (it would count twice) */
-  if (window.fbq) fbq('track', 'Subscribe');
+  /* Subscribe is sent by the Meta rule on this pixel for the button text "join on telegram".
+     Do not add fbq('track', 'Subscribe') here (it would count twice) or change that text. */
 });
 </script>
 </body>
