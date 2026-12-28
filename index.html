@@ -90,7 +90,7 @@ h1{font-size:29px;color:#f3c76b;margin-bottom:12px;letter-spacing:1px}
   <div class="members">👥 7,200+ Subscribers</div>
   <a href="https://t.me/+cK3U3Z_EgfQ0YzFl"
      class="join-btn" rel="noopener">
-    ✈ JOIN ON TELEGRAM
+    ✈ JOIN TELEGRAM
   </a>
   <p class="telegram-text">Connect with us on Telegram</p>
   <div class="disclaimer">
@@ -126,8 +126,9 @@ document.querySelector('.join-btn').addEventListener('click', function (e) {
     } catch (err) { /* very old browser: the time limit below opens Telegram */ }
     setTimeout(go, window.fbq && !window.pixelBlocked ? 4000 : 100);
   }
-  /* Subscribe is sent by the Meta rule on this pixel for the button text "join on telegram".
-     Do not add fbq('track', 'Subscribe') here (it would count twice) or change that text. */
+  /* Subscribe is sent here, once per click. The button text must not contain "join on telegram":
+     a Meta rule for that text would count the same click twice. Add no Meta rule for this button. */
+  if (window.fbq) fbq('track', 'Subscribe');
 });
 </script>
 </body>
