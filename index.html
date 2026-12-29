@@ -5,12 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PARADISE RAKESH | Official Telegram Channel</title>
 
-<script>
-/* Ad blocker stopped the pixel: the join button then need not wait for it */
-addEventListener('error', function (e) {
-  if (e.target && /fbevents\.js/.test(e.target.src || '')) window.pixelBlocked = true;
-}, true);
-</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -21,16 +15,31 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-/* Stops Meta's automatic SubscribedButtonClick, so one click is one event */
-fbq('set', 'autoConfig', false, '4768085936846652');
-fbq('init', '4768085936846652');
+fbq('set', 'autoConfig', false, '1193678310294573');
+fbq('init', '1193678310294573');
 fbq('track', 'PageView');
 </script>
 <noscript>
 <img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4768085936846652&ev=PageView&noscript=1"/>
+src="https://www.facebook.com/tr?id=1193678310294573&ev=PageView&noscript=1"/>
 </noscript>
 <!-- End Meta Pixel Code -->
+
+<script src="/tg/app.js" data-channel="mlapugni" async></script>
+<script>
+// JOIN taps made before the tracker has loaded wait for it (max 3 s), so they also get a personal link.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="t.me/"],a[href*="telegram.me/"],a[href^="tg:"],[data-mt-join]');
+  if (!a || window.MetaTrack || a.hasAttribute('data-mt-ignore') || /(t|telegram)\.me\/\w+bot([/?#]|$)/i.test(a.href || '')) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  var href = a.href, t = Date.now();
+  (function wait() {
+    if (window.MetaTrack) return window.MetaTrack.join(href);
+    if (Date.now() - t > 3000) { if (href) location.href = href; return; }
+    setTimeout(wait, 100);
+  })();
+}, true);
+</script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -100,36 +109,5 @@ h1{font-size:29px;color:#f3c76b;margin-bottom:12px;letter-spacing:1px}
   </div>
   <div class="footer">© 2026 PARADISE RAKESH. All Rights Reserved.</div>
 </div>
-<script>
-/* Open Telegram only after Subscribe has finished sending. A fixed 0.6s wait lost the
-   event on slow connections and proxies. Never waits longer than 4 seconds. */
-document.querySelector('.join-btn').addEventListener('click', function (e) {
-  var link = this, watcher, gone = false, newTab = e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
-  function go() {
-    if (gone) return;
-    gone = true;
-    if (watcher) watcher.disconnect();
-    location.href = link.href;
-  }
-  if (!newTab) {
-    e.preventDefault();
-    link.style.pointerEvents = 'none'; // a double tap must not count twice
-    link.style.opacity = '.7';
-    setTimeout(function () { link.style.pointerEvents = link.style.opacity = ''; }, 6000);
-    try {
-      watcher = new PerformanceObserver(function (list) {
-        list.getEntries().forEach(function (r) {
-          if (/facebook\.com\/tr/.test(r.name) && /[?&]ev=Subscribe(&|$)/.test(r.name)) setTimeout(go, 50);
-        });
-      });
-      watcher.observe({ entryTypes: ['resource'] });
-    } catch (err) { /* very old browser: the time limit below opens Telegram */ }
-    setTimeout(go, window.fbq && !window.pixelBlocked ? 4000 : 100);
-  }
-  /* Subscribe is sent here, once per click. The button text must not contain "join on telegram":
-     a Meta rule for that text would count the same click twice. Add no Meta rule for this button. */
-  if (window.fbq) fbq('track', 'Subscribe');
-});
-</script>
 </body>
 </html>

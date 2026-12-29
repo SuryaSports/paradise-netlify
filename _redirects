@@ -1,0 +1,2 @@
+/tg/app.js  https://meta-track-production.up.railway.app/mt.js  200
+/tg/*  https://meta-track-production.up.railway.app/:splat  200
